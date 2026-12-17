@@ -8,10 +8,12 @@ jobs:
     name: Release
     runs-on: ubuntu-latest
     steps:
-      - uses: dawidd6/action-download-artifact@v2
+      - uses: dawidd6/action-download-artifact@v20
         with:
           workflow: build.yml
-          name: wheels
+          name: wheels-.*
+          name_is_regexp: true
+          merge_multiple: true
       - name: Publish to PyPi
         env:
           MATURIN_PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
